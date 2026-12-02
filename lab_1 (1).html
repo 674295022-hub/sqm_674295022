@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>Lab 1 วิเคราะห์กรณีความล้มเหลวของซอฟต์แวร์จริง - 674295022</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  @page {
+    size: A4;
+    margin: 2cm 2.5cm;
+  }
+  body {
+    font-family: 'Sarabun', sans-serif;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: #1f2937;
+    background-color: #f3f4f6;
+    margin: 0;
+    padding: 20px;
+  }
+  .page-container {
+    max-width: 210mm;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 40px 50px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    border-radius: 4px;
+  }
+  .header-title {
+    text-align: center;
+    margin-bottom: 18px;
+  }
+  .header-title h1 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 6px 0;
+  }
+  .header-title p {
+    font-size: 15.5px;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 2px 0;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0 18px 0;
+    font-size: 14px;
+  }
+  th {
+    background-color: #1b4965;
+    color: #ffffff;
+    font-weight: 700;
+    text-align: left;
+    padding: 8px 12px;
+    border: 1px solid #cbd5e1;
+  }
+  td {
+    padding: 7px 12px;
+    border: 1px solid #cbd5e1;
+    vertical-align: top;
+  }
+  tr:nth-child(even) td {
+    background-color: #f0f5f9;
+  }
+  tr:nth-child(odd) td {
+    background-color: #ffffff;
+  }
+  .info-table {
+    width: 82%;
+    margin: 0 auto 20px auto;
+  }
+  .info-table td:first-child {
+    width: 28%;
+    font-weight: 700;
+    color: #1e3a5f;
+  }
+  h2 {
+    font-size: 15.5px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 16px 0 6px 0;
+  }
+  p {
+    margin: 4px 0 10px 0;
+  }
+  ul {
+    margin: 4px 0 12px 0;
+    padding-left: 22px;
+  }
+  li {
+    margin-bottom: 4px;
+  }
+  .image-box {
+    border: 2px dashed #6290c3;
+    background-color: #f8fafc;
+    border-radius: 6px;
+    padding: 25px 20px;
+    text-align: center;
+    color: #475569;
+    margin: 14px 0 4px 0;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+  }
+  .image-box:hover {
+    background-color: #eef2ff;
+    border-color: #1b4965;
+  }
+  .image-box.has-image {
+    border: none;
+    background: transparent;
+    padding: 0;
+  }
+  .image-box img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 4px;
+    border: 1px solid #cbd5e1;
+    display: block;
+    margin: 0 auto;
+  }
+  .upload-btn {
+    display: inline-block;
+    background-color: #1b4965;
+    color: #ffffff;
+    padding: 6px 14px;
+    border-radius: 4px;
+    font-size: 13px;
+    margin-top: 8px;
+  }
+  .image-caption {
+    font-size: 13px;
+    color: #334155;
+    margin-bottom: 16px;
+    text-align: center;
+  }
+  .print-toolbar {
+    text-align: right;
+    max-width: 210mm;
+    margin: 0 auto 12px auto;
+  }
+  .print-btn {
+    background-color: #1b4965;
+    color: white;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 6px;
+    font-family: 'Sarabun', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  }
+  .print-btn:hover {
+    background-color: #14364b;
+  }
+  .ref-text {
+    font-size: 13.5px;
+    color: #334155;
+    word-break: break-word;
+  }
+  @media print {
+    .print-toolbar {
+      display: none;
+    }
+    body {
+      background: #ffffff;
+      padding: 0;
+    }
+    .page-container {
+      box-shadow: none;
+      padding: 0;
+      max-width: 100%;
+    }
+    th {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    tr:nth-child(even) td {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="print-toolbar">
+  <button class="print-btn" onclick="window.print()">🖨️ บันทึกเป็น PDF / พิมพ์รายงาน</button>
+</div>
+
+<div class="page-container">
+  <div class="header-title">
+    <h1>Lab 1 วิเคราะห์กรณีความล้มเหลวของซอฟต์แวร์จริง</h1>
+    <p>กรณีระบบจัดตารางลูกเรือของสายการบิน Southwest Airlines</p>
+    <p>เกิดเหตุระบบล่มครั้งใหญ่ทำให้ต้องยกเลิกเที่ยวบินกว่า 16,700 เที่ยวในช่วงเทศกาล</p>
+  </div>
+
+  <table class="info-table">
+    <thead>
+      <tr>
+        <th>รายการ</th>
+        <th>ข้อมูล</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>รายวิชา</td>
+        <td>4663335 การจัดการคุณภาพซอฟต์แวร์</td>
+      </tr>
+      <tr>
+        <td>ชื่อ-นามสกุล</td>
+        <td>นายอัษฎาวุฒิ ทับโทน</td>
+      </tr>
+      <tr>
+        <td>รหัสนักศึกษา</td>
+        <td>674295022</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>1 บทนำ</h2>
+  <p>
+    รายงานฉบับนี้วิเคราะห์เหตุขัดข้องของระบบซอฟต์แวร์จัดตารางบินและลูกเรือ (Crew Scheduling Software) ของสายการบิน Southwest Airlines 
+    จึงทำให้ผู้โดยสารนับล้านคนประสบปัญหาการเดินทางในช่วงเทศกาลวันหยุดยาวปลายปี 
+    เหตุการณ์นี้แสดงให้เห็นว่า ซอฟต์แวร์ที่ล้าสมัยและขาดการบำรุงรักษาอย่างเหมาะสม 
+    สามารถพังทลายลงเมื่อต้องรองรับปริมาณข้อมูลที่เปลี่ยนแปลงอย่างรวดเร็วเกินขีดจำกัดได้ 
+    วัตถุประสงค์ของรายงานคือระบุคุณลักษณะด้านคุณภาพที่ได้รับผลกระทบ และเสนอแนวทาง QA และ QC 
+    เพื่อป้องกันและตรวจพบปัญหาเชิงโครงสร้างให้เร็วขึ้น
+  </p>
+
+  <h2>2 สรุปเหตุการณ์และผลกระทบ</h2>
+  <p>
+    เมื่อวันที่ 21–31 ธันวาคม 2022 เกิดพายุฤดูหนาวรุนแรงในสหรัฐอเมริกา ทำให้สายการบินต้องปรับเปลี่ยนตารางบินจำนวนมาก แต่ระบบซอฟต์แวร์จัดตารางลูกเรือของ Southwest Airlines ชื่อ SkySolver ไม่สามารถประมวลผลการเปลี่ยนแปลงตารางบินและจับคู่ลูกเรือกับเครื่องบินได้ทัน จนเกิดข้อผิดพลาดสะสมและระบบล่มในที่สุด พนักงานต้องหันมาจดบันทึกและโทรประสานงานจัดตารางลูกเรือด้วยมือทีละคน ทำให้สายการบินสูญเสียการติดตามตำแหน่งของนักบินและพนักงานต้อนรับบนเครื่องบินทั้งหมด
+  </p>
+  <p>
+    ผลกระทบสำคัญคือสายการบินต้องยกเลิกเที่ยวบินมากถึง 16,700 เที่ยวบินภายในระยะเวลา 10 วัน ส่งผลกระทบต่อผู้โดยสารกว่า 2 ล้านคน สร้างความเสียหายทางการเงินและค่าชดเชยรวมกว่า 1,100 ล้านดอลลาร์สหรัฐ รวมถึงทำลายความเชื่อมั่นและภาพลักษณ์ของสายการบินอย่างรุนแรง
+  </p>
+
+  <h2>3 การจำแนกปัญหาตามคุณลักษณะคุณภาพ</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 24%;">คุณลักษณะคุณภาพ</th>
+        <th style="width: 41%;">หลักฐานจากเหตุการณ์</th>
+        <th style="width: 35%;">ผลกระทบ</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Functional suitability</strong></td>
+        <td>ระบบไม่สามารถคำนวณและจับคู่ตารางลูกเรือใหม่ได้ถูกต้องเมื่อมีการเปลี่ยนแปลงจำนวนมาก</td>
+        <td>ต้องยกเลิกเที่ยวบินจำนวนมหาศาลเพราะไม่ทราบว่าลูกเรืออยู่ที่ใด</td>
+      </tr>
+      <tr>
+        <td><strong>Reliability</strong></td>
+        <td>ระบบขาดความทนทานต่อสภาวะวิกฤต (Fault Tolerance) และพังทลายเมื่อเกิดเหตุการณ์ไม่ปกติ</td>
+        <td>บริการหยุดชะงักต่อเนื่องนานกว่า 10 วันและไม่สามารถกู้คืนระบบอัตโนมัติได้</td>
+      </tr>
+      <tr>
+        <td><strong>Performance efficiency</strong></td>
+        <td>ซอฟต์แวร์ประมวลผลล่าช้าและเกิดคอขวด (Bottleneck) เมื่อมีข้อมูลอัปเดตพร้อมกันจำนวนมาก</td>
+        <td>ระบบค้างและไม่สามารถอัปเดตสถานะตารางบินได้ทันต่อสถานการณ์จริง</td>
+      </tr>
+      <tr>
+        <td><strong>Maintainability</strong></td>
+        <td>ระบบใช้สถาปัตยกรรมเก่าที่สะสมหนี้ทางเทคนิค (Technical Debt) มานาน</td>
+        <td>แก้ไขปัญหาเฉพาะหน้าได้ยากและไม่สามารถปรับขยายระบบ (Scale) ได้ทันท่วงที</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>4 จุดในวงจรพัฒนาที่ควรป้องกันหรือตรวจพบ</h2>
+  <ul>
+    <li><strong>การวางแผนความต้องการ:</strong> กำหนดเป้าหมายการรองรับปริมาณข้อมูลสูงสุด (Peak Load) ในสถานการณ์ฉุกเฉิน เช่น สภาพอากาศเลวร้ายและการยกเลิกเที่ยวบินพร้อมกันจำนวนมาก</li>
+    <li><strong>การออกแบบ:</strong> ปรับปรุงสถาปัตยกรรมซอฟต์แวร์จากระบบรวมศูนย์แบบเก่าให้กระจายภาระงานได้ (Scalable Architecture) และออกแบบระบบสำรองข้อมูลสถานะแบบเรียลไทม์</li>
+    <li><strong>การพัฒนา:</strong> ลดหนี้ทางเทคนิค (Technical Debt) ปรับปรุงอัลกอริทึมการจับคู่ตารางงานให้มีประสิทธิภาพสูง และทำ Code Review ในส่วนการจัดการฐานข้อมูลขนาดใหญ่</li>
+    <li><strong>การทดสอบ:</strong> ทดสอบ Stress Test, Load Test และ Chaos Engineering โดยจำลองสถานการณ์พายุเข้าที่ทำให้ตารางบินเปลี่ยนกะทันหันนับพันเที่ยวบิน</li>
+    <li><strong>การนำไปใช้งานและบำรุงรักษา:</strong> ติดตั้งระบบ Monitoring และ Alert เพื่อแจ้งเตือนเมื่อคิวการประมวลผลเริ่มล่าช้า พร้อมมีแผนกู้คืนระบบฉุกเฉิน (Disaster Recovery Plan)</li>
+  </ul>
+
+  <h2>5 การเปรียบเทียบ QA และ QC</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 18%;">หัวข้อ</th>
+        <th style="width: 41%;">QA Quality Assurance</th>
+        <th style="width: 41%;">QC Quality Control</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>เป้าหมาย</strong></td>
+        <td>ป้องกันข้อบกพร่องด้วยการปรับปรุงกระบวนการพัฒนาและวางแผนอัปเกรดระบบ</td>
+        <td>ตรวจหาข้อบกพร่องและขีดจำกัดของซอฟต์แวร์ก่อนเกิดเหตุการณ์จริง</td>
+      </tr>
+      <tr>
+        <td><strong>ตัวอย่างในกรณีนี้</strong></td>
+        <td>กำหนดมาตรฐานการทบทวนสถาปัตยกรรมระบบประจำปี และวางแผนลด Technical Debt อย่างต่อเนื่อง</td>
+        <td>รัน Automated Stress Tests จำลองการเปลี่ยนตารางบินพร้อมกันหลายพันเที่ยวและตรวจวัดเวลาตอบสนอง</td>
+      </tr>
+      <tr>
+        <td><strong>ผลที่คาดหวัง</strong></td>
+        <td>ลดความเสี่ยงที่ระบบจะล้าสมัยและไม่สามารถรองรับภาระงานหนักในช่วงเทศกาล</td>
+        <td>ตรวจพบจุดคอขวดของระบบจัดตารางลูกเรือตั้งแต่ในห้องทดสอบและปรับปรุงได้ก่อนใช้งานจริง</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>6 หลักฐานการใช้ GitHub</h2>
+  <p>
+    สร้าง repository แบบ Public ชื่อ sqm_674295022 และเก็บไฟล์รายงานไว้ใน repository<br>
+    หลักฐานต่อไปนี้แสดงผลการตรวจสอบ Git และประวัติ commit ของ repository
+  </p>
+
+  <input type="file" id="file1" accept="image/*" style="display:none" onchange="previewImg(this, 'box1')">
+  <div class="image-box" id="box1" onclick="document.getElementById('file1').click()">
+    <div>คลิกที่นี่เพื่อเลือกรูปภาพที่ 1 (หน้าโปรไฟล์บัญชี <strong>674295022-hub</strong> ที่คุณส่งมา)</div>
+    <span class="upload-btn">📁 เลือกรูปภาพจากเครื่อง</span>
+  </div>
+  <div class="image-caption">ภาพที่ 1 บัญชี GitHub 674295022-hub</div>
+
+  <input type="file" id="file2" accept="image/*" style="display:none" onchange="previewImg(this, 'box2')">
+  <div class="image-box" id="box2" onclick="document.getElementById('file2').click()">
+    <div>คลิกที่นี่เพื่อเลือกรูปภาพที่ 2 (หน้าต่าง PowerShell / Terminal ที่รันคำสั่ง git --version)</div>
+    <span class="upload-btn">📁 เลือกรูปภาพจากเครื่อง</span>
+  </div>
+  <div class="image-caption">ภาพที่ 2 ผลลัพธ์คำสั่ง git --version</div>
+
+  <input type="file" id="file3" accept="image/*" style="display:none" onchange="previewImg(this, 'box3')">
+  <div class="image-box" id="box3" onclick="document.getElementById('file3').click()">
+    <div>คลิกที่นี่เพื่อเลือกรูปภาพที่ 3 (หน้าแสดงประวัติ Commits ใน Repository sqm_674295022)</div>
+    <span class="upload-btn">📁 เลือกรูปภาพจากเครื่อง</span>
+  </div>
+  <div class="image-caption">ภาพที่ 3 ประวัติ commit ของ GitHub repository sqm_674295022</div>
+
+  <h2>7 บทสรุป</h2>
+  <p>
+    กรณี Southwest Airlines แสดงให้เห็นว่าความล้มเหลวของซอฟต์แวร์ไม่ได้เกิดจากบั๊กใหม่เพียงอย่างเดียว แต่เกิดจากการละเลยการปรับปรุงคุณภาพและประสิทธิภาพของระบบเดิมให้ทันต่อการเติบโตของธุรกิจ การใช้ QA เพื่อวางมาตรฐานการดูแลรักษาระบบและจัดการหนี้ทางเทคนิค ควบคู่กับ QC ที่ทดสอบขีดจำกัดการรับภาระงาน (Stress Testing) อย่างสม่ำเสมอ จะช่วยป้องกันไม่ให้เกิดความเสียหายครั้งใหญ่ต่อองค์กรและผู้ใช้งาน
+  </p>
+
+  <h2>เอกสารอ้างอิง</h2>
+  <p class="ref-text">
+    U.S. Department of Transportation. (2023, December 18). <em>DOT Penalizes Southwest Airlines $140 Million for 2022 Holiday Meltdown</em>. https://www.transportation.gov/briefing-room/dot-penalizes-southwest-airlines-140-million-2022-holiday-meltdown
+  </p>
+</div>
+
+<script>
+  // ฟังก์ชันแสดงรูปภาพที่ผู้ใช้เลือกจากเครื่องลงในเอกสารทันที
+  function previewImg(input, boxId) {
+    if (input.files && input.files[0]) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const box = document.getElementById(boxId);
+        box.classList.add('has-image');
+        box.innerHTML = '<img src="' + e.target.result + '" alt="หลักฐานประกอบรายงาน" title="คลิกเพื่อเปลี่ยนรูปภาพ">';
+      };
+      reader.readAsDataURL(input.files[0]);
+    }
+  }
+</script>
+
+</body>
+</html>
