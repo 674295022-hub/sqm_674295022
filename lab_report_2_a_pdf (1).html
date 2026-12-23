@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab Report 2 - นาย อัษฎาวุฒิ ทับโทน (674295022)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --teal-dark: #005a5a;
+            --teal-light: #e6f2f2;
+            --orange-accent: #e67e22;
+            --orange-bg: #fdf2e9;
+            --border-color: #b2d8d8;
+            --text-dark: #2c3e50;
+            --text-muted: #555555;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Sarabun', sans-serif;
+        }
+
+        body {
+            background-color: #f0f2f5;
+            color: var(--text-dark);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.5;
+            font-size: 13.5px;
+        }
+
+        .page {
+            background: white;
+            width: 210mm;
+            min-height: 297mm;
+            margin: 0 auto 20px auto;
+            padding: 18mm 18mm 20mm 18mm;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: relative;
+            page-break-after: always;
+        }
+
+        .header-meta {
+            color: #666;
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        h1 {
+            color: var(--teal-dark);
+            font-size: 22px;
+            margin: 0 0 5px 0;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+
+        h2 {
+            color: var(--teal-dark);
+            font-size: 16px;
+            margin: 18px 0 8px 0;
+            padding-bottom: 4px;
+            border-bottom: 2px solid var(--orange-accent);
+            font-weight: 700;
+        }
+
+        h3 {
+            color: var(--teal-dark);
+            font-size: 14px;
+            margin: 14px 0 6px 0;
+            font-weight: 700;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 14px;
+            font-size: 12.5px;
+        }
+
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 6px 8px;
+            vertical-align: top;
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--teal-dark);
+            color: white;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .label-col {
+            background-color: var(--teal-light);
+            font-weight: 600;
+            color: var(--teal-dark);
+            width: 24%;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .note-box {
+            background-color: var(--orange-bg);
+            border: 1px dashed var(--orange-accent);
+            border-left: 4px solid var(--orange-accent);
+            padding: 10px 14px;
+            font-size: 12px;
+            color: #7e3f12;
+            margin-top: 15px;
+        }
+
+        .footer {
+            position: absolute;
+            bottom: 12mm;
+            right: 18mm;
+            left: 18mm;
+            text-align: right;
+            font-size: 11px;
+            color: #888;
+            border-top: 1px solid #eee;
+            padding-top: 5px;
+        }
+
+        .badge-qa {
+            background-color: #d4edda;
+            color: #155724;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 11.5px;
+        }
+
+        .badge-qc {
+            background-color: #cce5ff;
+            color: #004085;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 11.5px;
+        }
+
+        .status-pass {
+            color: #155724;
+            font-weight: 700;
+        }
+
+        .status-fail {
+            color: #721c24;
+            font-weight: 700;
+        }
+
+        .print-btn {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background-color: var(--teal-dark);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+
+        .print-btn:hover {
+            background-color: #004444;
+        }
+
+        .edit-banner {
+            background-color: #fff3cd;
+            color: #856404;
+            text-align: center;
+            padding: 10px 15px;
+            font-size: 13px;
+            margin: 0 auto 15px auto;
+            width: 210mm;
+            border-radius: 6px;
+            border: 1px solid #ffeeba;
+        }
+
+        .page[contenteditable="true"]:focus {
+            outline: 2px dashed var(--orange-accent);
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .page {
+                box-shadow: none;
+                margin: 0;
+                width: 100%;
+                min-height: 100vh;
+            }
+            .print-btn, .edit-banner {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="edit-banner">
+    ✏️ <strong>โหมดแก้ไขเปิดใช้งานอยู่:</strong> คุณสามารถคลิกที่ข้อความหรือในตารางเพื่อพิมพ์แก้ไขได้ทันที (แถบนี้จะไม่แสดงตอนพิมพ์/บันทึกเป็น PDF)
+</div>
+
+<button class="print-btn" onclick="window.print()">🖨️ พิมพ์ / บันทึกเป็น PDF</button>
+
+<!-- ==================== หน้าที่ 1 ==================== -->
+<div class="page" contenteditable="true" spellcheck="false">
+    <div class="header-meta">4663335 การจัดการคุณภาพซอฟต์แวร์ · ภาคเรียนที่ 2/2569 · สัปดาห์ที่ 2</div>
+    <h1>Lab Report 2: จำแนกกิจกรรม QA/QC และ QA Checklist ตรวจเว็บแอป</h1>
+    <div class="subtitle">ใบงานและแม่แบบรายงาน — พิมพ์คำตอบลงในช่องว่างของไฟล์นี้ แล้วบันทึกเป็น PDF ส่งทาง MS Teams</div>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 24%;">ข้อมูลผู้ส่ง</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="label-col">ชื่อ-สกุล</td>
+                <td>นาย อัษฎาวุฒิ ทับโทน</td>
+            </tr>
+            <tr>
+                <td class="label-col">รหัสนักศึกษา</td>
+                <td>674295022</td>
+            </tr>
+            <tr>
+                <td class="label-col">Section</td>
+                <td>
+                    ☐ Sec.01 (กลุ่ม 674295B) &nbsp;&nbsp;&nbsp;&nbsp; 
+                    <strong>☑ Sec.02 (กลุ่ม 674295A)</strong>
+                </td>
+            </tr>
+            <tr>
+                <td class="label-col">วันที่ส่ง</td>
+                <td>23 ธันวาคม 2569</td>
+            </tr>
+            <tr>
+                <td class="label-col">ลิงก์ repository</td>
+                <td>https://github.com/<strong>&lt;username&gt;</strong>/sqm_674295022</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>คำชี้แจง</h2>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 24%;">หัวข้อ</th>
+                <th>รายละเอียด</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="label-col">ผลลัพธ์การเรียนรู้</td>
+                <td>CLO1 วิเคราะห์ปัญหาคุณภาพซอฟต์แวร์ และจำแนกกิจกรรม QC และ QA ในแต่ละช่วงของวงจรการพัฒนาซอฟต์แวร์</td>
+            </tr>
+            <tr>
+                <td class="label-col">รูปแบบ · เวลา</td>
+                <td>งานเดี่ยว · ทำในชั่วโมง Lab 2 ชั่วโมง แล้วเขียนรายงานต่อนอกเวลา</td>
+            </tr>
+            <tr>
+                <td class="label-col">คะแนน</td>
+                <td>คะแนนดิบ 10 (ส่วนที่ 1–5 = 2/1/3/3/1) แปลงเป็น 1 คะแนน ตาม Rubric ท้ายใบงาน</td>
+            </tr>
+            <tr>
+                <td class="label-col">นโยบาย AI</td>
+                <td><strong>สีเขียว</strong> — ใช้ AI ช่วยคิดได้ แต่ต้องแนบบทสนทนาในส่วนที่ 5 และบอกว่ารายการใดเขียนเองหรือแก้ไขจากคำตอบของ AI อย่างไร ผลการตรวจและภาพหน้าจอต้องมาจากการทดสอบจริงของตนเอง</td>
+            </tr>
+            <tr>
+                <td class="label-col">ไฟล์ที่ส่ง</td>
+                <td>1) Lab02_674295022_อัษฎาวุฒิ_ทับโทน.pdf ทาง MS Teams &nbsp; 2) lab02/qa_checklist.md และภาพหน้าจอใน repository ของตนเอง</td>
+            </tr>
+            <tr>
+                <td class="label-col">กำหนดส่ง</td>
+                <td>ก่อนเริ่มเรียนสัปดาห์ที่ 3 — Sec.01 อังคาร 8 ธ.ค. 2569 เวลา 08.00 น. · <strong>Sec.02 พุธ 9 ธ.ค. 2569 เวลา 13.00 น.</strong></td>
+            </tr>
+            <tr>
+                <td class="label-col">เนื้อหาที่ใช้</td>
+                <td>เอกสารคำสอนบทที่ 1 หัวข้อ 1.1 (คุณลักษณะคุณภาพ) 1.3 (กระบวนการจัดการคุณภาพ) และหัวข้อ 2 การควบคุมและการประกันคุณภาพ</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="note-box">
+        <strong>ข้อควรระวัง:</strong><br>
+        ห้ามทดสอบเว็บไซต์จริงของหน่วยงานหรือบุคคลอื่นโดยไม่ได้รับอนุญาต ใช้เฉพาะเว็บสาธิตที่ทำขึ้นเพื่อฝึกทดสอบในส่วนที่ 2 ถ้าเว็บต้องเข้าสู่ระบบ ให้ใช้บัญชีทดสอบที่เว็บกำหนดเท่านั้น ห้ามกรอกข้อมูลส่วนตัวหรือข้อมูลบัตรจริง
+    </div>
+
+    <div class="footer">4663335 การจัดการคุณภาพซอฟต์แวร์ | Lab 2 | หน้า 1</div>
+</div>
+
+<!-- ==================== หน้าที่ 2 ==================== -->
+<div class="page" contenteditable="true" spellcheck="false">
+    <h2>ส่วนที่ 1 จำแนกกิจกรรม QA/QC ตามช่วงของวงจรการพัฒนา (2 คะแนนดิบ)</h2>
+    <p style="font-size: 12.5px; margin-top: 0;">ระบุว่าแต่ละสถานการณ์เป็น QA (ป้องกัน มุ่งที่กระบวนการ) หรือ QC (ตรวจหา มุ่งที่ผลงาน)<br>ระบุช่วงของวงจรการพัฒนา (ความต้องการ · ออกแบบ · เขียนโค้ด · ทดสอบ · เผยแพร่ · บำรุงรักษา) และเขียนเหตุผล 1–2 บรรทัด</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 6%;">ข้อ</th>
+                <th style="width: 38%;">สถานการณ์</th>
+                <th style="width: 10%;">QA / QC</th>
+                <th style="width: 15%;">ช่วงของวงจร</th>
+                <th style="width: 31%;">เหตุผล</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="text-center">1</td>
+                <td>ก่อนเริ่มโครงการ กำหนดว่าความต้องการทุกข้อต้องมีเกณฑ์การยอมรับที่วัดผลได้ และใช้แม่แบบเอกสารเดียวกันทั้งหมด</td>
+                <td class="text-center"><span class="badge-qa">QA</span></td>
+                <td class="text-center">ความต้องการ</td>
+                <td>มุ่งเน้นที่การกำหนดกระบวนการและมาตรฐานเอกสารเพื่อป้องกันข้อผิดพลาดตั้งแต่เริ่มต้นโครงการ</td>
+            </tr>
+            <tr>
+                <td class="text-center">2</td>
+                <td>นักศึกษาลองเข้าระบบหน่วยงานราชการที่ใช้สำหรับการร้องเรียน หรือการเสนอข้อคิดเห็น แล้วสมัครสมาชิกสำหรับการกรอกข้อมูล</td>
+                <td class="text-center"><span class="badge-qc">QC</span></td>
+                <td class="text-center">ทดสอบ</td>
+                <td>เป็นการลงมือทดสอบใช้งานฟังก์ชันของระบบจริง เพื่อตรวจสอบว่าการทำงานเป็นไปตามที่คาดหวังหรือไม่</td>
+            </tr>
+            <tr>
+                <td class="text-center">3</td>
+                <td>บันทึกข้อผิดพลาดของการสมัครเข้าสู่ระบบ หากมีการกรอกชื่อ นามสกุลผิด หรือไม่ใช่ภาษาไทย</td>
+                <td class="text-center"><span class="badge-qc">QC</span></td>
+                <td class="text-center">ทดสอบ</td>
+                <td>เป็นการตรวจสอบผลลัพธ์ (Verification) และบันทึกข้อบกพร่อง (Defect) ที่พบจากการทดสอบชิ้นงาน</td>
+            </tr>
+            <tr>
+                <td class="text-center">4</td>
+                <td>ผู้ทดสอบการใช้ระบบจริงๆ ด้วยการกรอกข้อร้องเรียน หรือกรอกข้อมูลใดๆ ลงในระบบ</td>
+                <td class="text-center"><span class="badge-qc">QC</span></td>
+                <td class="text-center">ทดสอบ</td>
+                <td>เป็นการตรวจหาข้อผิดพลาดจากการใช้งานจริงของระบบก่อนส่งมอบ (Dynamic Testing)</td>
+            </tr>
+            <tr>
+                <td class="text-center">5</td>
+                <td>ลองพิจารณาดูว่าหากทดลองกรอกข้อมูลที่ไม่น่าจะเป็นไปได้ลงในระบบ ระบบมีการแจ้งเตือน หรือมีการ reset ให้กรอกใหม่หรือไม่</td>
+                <td class="text-center"><span class="badge-qc">QC</span></td>
+                <td class="text-center">ทดสอบ</td>
+                <td>เป็นการทดสอบกรณีขอบเขตหรือข้อมูลผิดปกติ (Negative Testing) เพื่อดูการตอบสนองของชิ้นงาน</td>
+            </tr>
+            <tr>
+                <td class="text-center">6</td>
+                <td>ทดสอบหลายๆ ระบบ ดูว่ามีระบบอื่นๆ หรือไม่ ที่มีลักษณะเดียวกัน</td>
+                <td class="text-center"><span class="badge-qa">QA</span></td>
+                <td class="text-center">บำรุงรักษา</td>
+                <td>เป็นการทบทวนและประเมินภาพรวมเพื่อหาแนวทางปรับปรุงกระบวนการหรือมาตรฐานให้ครอบคลุมทุกระบบ</td>
+            </tr>
+            <tr>
+                <td class="text-center">7</td>
+                <td>บันทึกข้อมูลว่าสรุปแล้ว ระบบนี้มีข้อบกพร่องอะไรอย่างไร</td>
+                <td class="text-center"><span class="badge-qc">QC</span></td>
+                <td class="text-center">ทดสอบ</td>
+                <td>เป็นการสรุปรายงานข้อบกพร่อง (Defect Report) ที่ตรวจพบได้จากชิ้นงานซอฟต์แวร์</td>
+            </tr>
+            <tr>
+                <td class="text-center">8</td>
+                <td>สรุปผล</td>
+                <td class="text-center"><span class="badge-qa">QA</span></td>
+                <td class="text-center">บำรุงรักษา</td>
+                <td>เป็นการนำผลการดำเนินงานมาสรุปเป็นบทเรียน (Lessons Learned) เพื่อปรับปรุงกระบวนการทำงานในอนาคต</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>ส่วนที่ 2 เว็บแอปที่เลือกตรวจ (1 คะแนนดิบ)</h2>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 28%;">หัวข้อ</th>
+                <th>คำตอบ</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="label-col">เว็บแอปที่เลือก</td>
+                <td>☑ <strong>https://krabi.thailocallink.com/frontpage</strong> (เว็บไซต์จังหวัดกระบี่)<br>☐ Swag Labs: https://www.saucedemo.com/</td>
+            </tr>
+            <tr>
+                <td class="label-col">วันและเวลาที่ทดสอบ</td>
+                <td>23 ธันวาคม 2569 เวลา 13.33 น.</td>
+            </tr>
+            <tr>
+                <td class="label-col">เบราว์เซอร์ / อุปกรณ์ / ขนาดหน้าจอ</td>
+                <td>Google Chrome (Desktop) / PC / 1920x1080</td>
+            </tr>
+            <tr>
+                <td class="label-col">ใช้ทำอะไร (2–3 บรรทัด)</td>
+                <td>เป็นเว็บไซต์ศูนย์กลางข้อมูลข่าวสาร การบริการประชาชน และส่งเสริมการท่องเที่ยวของจังหวัดกระบี่ ช่วยให้ประชาชนและนักท่องเที่ยวสามารถเข้าถึงข้อมูลสถานที่ท่องเที่ยว บริการ E-Service รวมถึงช่องทางแจ้งเรื่องร้องเรียนและติดตามเรื่องร้องทุกข์ได้</td>
+            </tr>
+            <tr>
+                <td class="label-col">ฟังก์ชันหลักอย่างน้อย 3 ฟังก์ชัน</td>
+                <td>
+                    1) เมนูนำทางและเมนูย่อย (Mega Menu) สำหรับเข้าถึงบริการประชาชนและข้อมูลท่องเที่ยว<br>
+                    2) ระบบค้นหาข้อมูล (แถบสีแดงด้านซ้าย)<br>
+                    3) ระบบปรับขนาดตัวอักษร (ก ก ก) และระบบเปลี่ยนภาษา เพื่อรองรับการเข้าถึงข้อมูล
+                </td>
+            </tr>
+            <tr>
+                <td class="label-col">ผู้ใช้คาดหวังอะไรจากแอปนี้</td>
+                <td>คาดหวังว่าจะสามารถค้นหาข้อมูลข่าวสารและบริการของจังหวัดได้อย่างถูกต้อง รวดเร็ว เมนูอ่านง่ายไม่ซับซ้อน หน้าเว็บโหลดไว และสามารถใช้งานได้สะดวกทั้งบนคอมพิวเตอร์และโทรศัพท์มือถือ</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="footer">4663335 การจัดการคุณภาพซอฟต์แวร์ | Lab 2 | หน้า 2</div>
+</div>
+
+<!-- ==================== หน้าที่ 3 ==================== -->
+<div class="page" contenteditable="true" spellcheck="false">
+    <h2>ส่วนที่ 3 QA Checklist (3 คะแนนดิบ)</h2>
+    <p style="font-size: 12px; margin-top: 0;">กติกา: อย่างน้อย 15 ข้อ ครอบคลุมคุณลักษณะคุณภาพอย่างน้อย 4 ด้าน แต่ละข้อต้องตรวจได้จริงบนเว็บแอปที่เลือก และมีเกณฑ์ผ่านที่วัดหรือสังเกตได้ชัด · ID ขึ้นต้นด้วยอักษรของคุณลักษณะ: F ฟังก์ชันการทำงาน · R ความน่าเชื่อถือ · P ประสิทธิภาพ · S ความปลอดภัย · U การใช้งาน · M การบำรุงรักษา · C การพกพา</p>
+
+    <table style="font-size: 11.5px;">
+        <thead>
+            <tr>
+                <th style="width: 7%;">ID</th>
+                <th style="width: 13%;">คุณลักษณะ</th>
+                <th style="width: 20%;">รายการตรวจ</th>
+                <th style="width: 22%;">วิธีตรวจ (ขั้นตอนสั้น ๆ)</th>
+                <th style="width: 21%;">เกณฑ์ผ่าน</th>
+                <th style="width: 8%;">ผล</th>
+                <th style="width: 9%;">หลักฐาน</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="text-center">F-01</td>
+                <td>ฟังก์ชันการทำงาน</td>
+                <td>เมนูย่อย "การบริการ" เปิดแสดงรายการครบถ้วน</td>
+                <td>นำเมาส์ไปชี้ที่เมนู "การบริการ"</td>
+                <td>แสดงรายการย่อย 4 คอลัมน์ชัดเจน ไม่มีข้อความถูกตัดหรือทับซ้อน</td>
+                <td class="text-center status-pass">ผ่าน</td>
+                <td class="text-center">img01.png</td>
+            </tr>
+            <tr>
+                <td class="text-center">F-02</td>
+                <td>ฟังก์ชันการทำงาน</td>
+                <td>ลิงก์ "แบบฟอร์มร้องเรียน/ร้องทุกข์" ใช้งานได้</td>
+                <td>คลิกเมนู การบริการ > แบบฟอร์มร้องเรียน/ร้องทุกข์</td>
+                <td>เปิดไปยังหน้าแบบฟอร์มร้องเรียนได้ถูกต้อง ไม่ขึ้น Error 404</td>
+                <td class="text-center"></td>
+                <td class="text-center">img02.png</td>
+            </tr>
+            <tr>
+                <td class="text-center">F-03</td>
+                <td>ฟังก์ชันการทำงาน</td>
+                <td>ฟังก์ชันปรับขนาดตัวอักษรใช้งานได้จริง</td>
+                <td>คลิกปุ่ม ก ขนาดใหญ่/เล็ก ที่แถบสีแดงด้านซ้าย</td>
+                <td>ขนาดตัวอักษรบนหน้าเว็บขยายใหญ่ขึ้นหรือเล็กลงอย่างเห็นได้ชัด</td>
+                <td class="text-center"></td>
+                <td class="text-center">img03.png</td>
+            </tr>
+            <tr>
+                <td class="text-center">F-04</td>
+                <td>ฟังก์ชันการทำงาน</td>
+                <td>ระบบค้นหาข้อมูลในเว็บไซต์ทำงานได้</td>
+                <td>คลิกไอคอน "ค้นหา" พิมพ์คำว่า "ท่องเที่ยว" แล้วกด Enter</td>
+                <td>แสดงผลลัพธ์หน้าที่เกี่ยวข้องกับคำค้นหาอย่างน้อย 1 รายการ</td>
+                <td class="text-center"></td>
+                <td class="text-center">img04.png</td>
+            </tr>
+            <tr>
+                <td class="text-center">F-05</td>
+                <td>ฟังก์ชันการทำงาน</td>
+                <td>ปุ่มปิด (X) บนแบนเนอร์/ป๊อปอัปด้านขวาทำงานได้</td>
+                <td>คลิกเครื่องหมาย X ข้างแบนเนอร์ KRABI STEADY หรือมิสเตอร์กระบี่</td>
+                <td>แบนเนอร์หรือป๊อปอัปหายไปจากหน้าจอทันทีโดยไม่กระทบเนื้อหาหลัก</td>
+                <td class="text-center"></td>
+                <td class="text-center">img05.png</td>
+            </tr>
+            <tr>
+                <td class="text-center">R-01</td>
+                <td>ความน่าเชื่อถือ</td>
+                <td>การรีเฟรชหน้าเว็บและการกดย้อนกลับไม่ค้าง</td>
+                <td>เข้าหน้าเมนูย่อย กดปุ่ม Refresh (F5) และกด Back</td>
+                <td>หน้าเว็บโหลดกลับมาแสดงผลได้สมบูรณ์ 100% ไม่ค้างหรือหน้าขาว</td>
+                <td class="text-center"></td>
+                <td class="text-center">img06.png</td>
+            </tr>
+            <tr>
+                <td class="text-center">R-02</td>
+                <td>ความน่าเชื่อถือ</td>
+                <td>รูปภาพและแบนเนอร์ทั้งหมดโหลดสำเร็จ</td>
+                <td>เลื่อนดูหน้าแรกตั้งแต่บนสุดจนถึงล่างสุด</td>
+                <td>ไม่พบรูปภาพแตก (Broken Image Icon) ในหน้าแรก</td>
+                <td class="text-center"></td>
+                <td class="text-center">img07.png</td>
+            </tr>
+            <tr>
+                <td class="text-center">P-01</td>
+                <td>ประสิทธิภาพ</td>
+                <td>หน้าแรกโหลดเสร็จในเวลาที่เหมาะสม</td>
+                <td>เปิด DevTools (F12) แท็บ Network รีเฟรช 3 ครั้ง</td>
+                <td>เวลา Load เฉลี่ยไม่เกิน 5 วินาที</td>
+                <td class="text-center"></td>
+                <td class="text-center">img08.png</td>
+            </tr>
+            <tr>
+                <td class="text-center">P-02</td>
+                <td>ประสิทธิภาพ</td>
+                <td>การเปิดเมนูย่อยตอบสนองทันที</td>
+                <td>นำเมาส์ชี้สลับระหว่าง "เกี่ยวกับจังหวัด" และ "การบริการ"</td>
+                <td>เมนูย่อยเปิดสลับได้ทันทีภายใน 1 วินาที ไม่มีอาการหน่วง</td>
+                <td class="text-center"></td>
+                <td class="text-center">img09.png</td>
+            </tr>
+            <tr>
+                <td class="text-center">S-01</td>
+                <td>ความปลอดภัย</td>
+                <td>เว็บไซต์ใช้โปรโตคอล HTTPS</td>
+                <td>สังเกตแถบ URL ด้านบนของเบราว์เซอร์</td>
+                <td>แสดง URL ขึ้นต้นด้วย https:// (ไม่ขึ้น Not Secure)</td>
+                <td class="text-center status-pass">ผ่าน</td>
+                <td class="text-center">img10.png</td>
+            </tr>
+            <tr>
+                <td class="text-center">U-01</td>
+                <td>การใช้งาน</td>
+                <td>ความคมชัดของตัวอักษรกับพื้นหลังในเมนูย่อย</td>
+                <td>สังเกตข้อความในเมนูย่อย "การบริการ"</td>
+                <td>ตัวอักษรมีค่า Contrast อ่านชัดเจน ไม่กลืนกับพื้นหลังไล่สี</td>
+                <td class="text-center status-fail">ไม่ผ่าน</td>
+                <td class="text-center">img11.png</td>
+            </tr>
+            <tr>
+                <td class="text-center">U-02</td>
+                <td>การใช้งาน</td>
+                <td>ตำแหน่งเมนูย่อยไม่บังเนื้อหาสำคัญเกินไป</td>
+                <td>เปิดเมนู "การบริการ" ค้างไว้ แล้วสังเกตหน้าเว็บด้านล่าง</td>
+                <td>เมนูย่อยไม่ซ้อนทับใบหน้าผู้ว่าฯ หรือข้อความวิสัยทัศน์จนอ่านไม่ออก</td>
+                <td class="text-center status-fail">ไม่ผ่าน</td>
+                <td class="text-center">img12.png</td>
+            </tr>
+            <tr>
+                <td class="text-center">U-03</td>
+                <td>การใช้งาน</td>
+                <td>ความชัดเจนของปุ่มแถบเครื่องมือด้านซ้าย</td>
+                <td>สังเกตแถบสีแดง (ดาบกระบี่) ด้านซ้ายของหน้าจอ</td>
+                <td>ไอคอนและตัวอักษรจัดวางเป็นระเบียบ อ่านออกง่าย ไม่บีบอัด</td>
+                <td class="text-center"></td>
+                <td class="text-center">img13.png</td>
+            </tr>
+            <tr>
+                <td class="text-center">C-01</td>
+                <td>การพกพา</td>
+                <td>การแสดงผลบนหน้าจอมือถือ (Responsive)</td>
+                <td>เปิด DevTools กด Toggle Device Toolbar เลือก iPhone</td>
+                <td>เนื้อหาปรับขนาดพอดีจอ ไม่ล้นออกด้านข้าง (ไม่มี Horizontal Scrollbar)</td>
+                <td class="text-center"></td>
+                <td class="text-center">img14.png</td>
+            </tr>
+            <tr>
+                <td class="text-center">M-01</td>
+                <td>การบำรุงรักษา</td>
+                <td>ไม่พบข้อผิดพลาดร้ายแรงใน Console</td>
+                <td>เปิด DevTools แท็บ Console แล้วรีเฟรชหน้าเว็บ</td>
+                <td>ไม่พบข้อความ Error สีแดงจากสคริปต์ของเว็บไซต์</td>
+                <td class="text-center"></td>
+                <td class="text-center">img15.png</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="footer">4663335 การจัดการคุณภาพซอฟต์แวร์ | Lab 2 | หน้า 3</div>
+</div>
+
+<!-- ==================== หน้าที่ 4 ==================== -->
+<div class="page" contenteditable="true" spellcheck="false">
+    <h2>ส่วนที่ 4 ผลการตรวจและรายงานข้อบกพร่อง (3 คะแนนดิบ)</h2>
+    <h3>4.1 สรุปผลการตรวจตามคุณลักษณะ</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>คุณลักษณะ</th>
+                <th style="width: 12%;">จำนวนข้อ</th>
+                <th style="width: 12%;">ผ่าน</th>
+                <th style="width: 12%;">ไม่ผ่าน</th>
+                <th style="width: 14%;">ไม่เกี่ยวข้อง</th>
+                <th style="width: 16%;">ร้อยละที่ผ่าน*</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td>F ฟังก์ชันการทำงาน</td><td class="text-center">5</td><td class="text-center"></td><td class="text-center"></td><td class="text-center">0</td><td class="text-center"></td></tr>
+            <tr><td>R ความน่าเชื่อถือ</td><td class="text-center">2</td><td class="text-center"></td><td class="text-center"></td><td class="text-center">0</td><td class="text-center"></td></tr>
+            <tr><td>P ประสิทธิภาพ</td><td class="text-center">2</td><td class="text-center"></td><td class="text-center"></td><td class="text-center">0</td><td class="text-center"></td></tr>
+            <tr><td>S ความปลอดภัย</td><td class="text-center">1</td><td class="text-center">1</td><td class="text-center">0</td><td class="text-center">0</td><td class="text-center">100%</td></tr>
+            <tr><td>U การใช้งาน</td><td class="text-center">3</td><td class="text-center"></td><td class="text-center">2</td><td class="text-center">0</td><td class="text-center"></td></tr>
+            <tr><td>C การพกพา / M การบำรุงรักษา</td><td class="text-center">2</td><td class="text-center"></td><td class="text-center"></td><td class="text-center">0</td><td class="text-center"></td></tr>
+            <tr style="background-color: var(--teal-light); font-weight: bold;"><td>รวม</td><td class="text-center">15</td><td class="text-center"></td><td class="text-center"></td><td class="text-center">0</td><td class="text-center"></td></tr>
+        </tbody>
+    </table>
+    <div style="font-size: 11px; color: #666; margin-top: -8px; margin-bottom: 12px;">* ร้อยละที่ผ่าน = ผ่าน ÷ (ผ่าน + ไม่ผ่าน) × 100 ไม่นับข้อที่ไม่เกี่ยวข้อง</div>
+
+    <h3>4.2 รายงานข้อบกพร่อง (Defect Report)</h3>
+    <table style="font-size: 11.5px;">
+        <thead>
+            <tr>
+                <th style="width: 9%;">Defect ID</th>
+                <th style="width: 17%;">หัวข้อ (สั้น ชัด)</th>
+                <th style="width: 22%;">ขั้นตอนทำซ้ำ</th>
+                <th style="width: 17%;">ผลที่คาดหวัง</th>
+                <th style="width: 17%;">ผลที่เกิดขึ้นจริง</th>
+                <th style="width: 8%;">ความรุนแรง</th>
+                <th style="width: 10%;">Checklist ID</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="text-center">D-01</td>
+                <td>พื้นหลังเมนูย่อยทำให้ตัวอักษรอ่านยาก</td>
+                <td>1) เข้าหน้าแรกของเว็บไซต์<br>2) นำเมาส์ชี้เมนู "การบริการ"<br>3) สังเกตข้อความในเมนูย่อย</td>
+                <td>พื้นหลังเมนูย่อยควรเป็นสีทึบที่ตัดกับสีตัวอักษร เพื่อให้อ่านชัดเจน</td>
+                <td>พื้นหลังฟ้าไล่ระดับโปร่งแสง ทำให้ตัวหนังสือสีเข้มกลืนกับกราฟิกด้านล่าง อ่านยาก</td>
+                <td class="text-center"><strong>Low</strong></td>
+                <td class="text-center">U-01<br>img11.png</td>
+            </tr>
+            <tr>
+                <td class="text-center">D-02</td>
+                <td>เมนูย่อยซ้อนทับข้อความและภาพหลัก</td>
+                <td>1) เข้าหน้าแรกของเว็บไซต์<br>2) นำเมาส์ชี้เมนู "การบริการ"<br>3) สังเกตบริเวณกึ่งกลางหน้าจอ</td>
+                <td>เมนูย่อยควรมีสัดส่วนกะทัดรัด ไม่บังภาพหรือข้อความสำคัญ</td>
+                <td>แผงเมนูย่อยขนาดใหญ่ลงมาทับข้อความวิสัยทัศน์และภาพผู้ว่าราชการจังหวัด</td>
+                <td class="text-center"><strong>Low</strong></td>
+                <td class="text-center">U-02<br>img12.png</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>4.3 วิเคราะห์ผล (5–8 บรรทัด)</h3>
+    <p style="font-size: 12.5px; border: 1px solid var(--border-color); padding: 10px; background: #fafafa;">
+        จากการตรวจสอบเบื้องต้น คุณลักษณะที่มีปัญหามากที่สุดคือ <strong>U การใช้งาน (Usability)</strong> โดยเฉพาะเรื่องความคมชัดของตัวอักษรบนพื้นหลังเมนูย่อย (D-01) และขนาดของแผงเมนูที่ซ้อนทับเนื้อหาสำคัญ (D-02) ข้อบกพร่องที่ควรแก้ไขก่อนคือ D-01 เพราะส่งผลโดยตรงต่อการอ่านและการนำทางของผู้ใช้งานเว็บไซต์ ปัญหานี้ควรได้รับการป้องกัน (<strong>QA</strong>) ในช่วง <strong>ออกแบบ (Design)</strong> ด้วยการกำหนดมาตรฐานคู่สี (Color Contrast) และทำ UI Guideline และควรตรวจพบ (<strong>QC</strong>) ในช่วง <strong>ทดสอบ (Testing)</strong> ก่อนนำขึ้นเผยแพร่จริง
+    </p>
+
+    <h2>ส่วนที่ 5 GitHub สรุปสิ่งที่เรียนรู้ และหลักฐานการใช้ AI (1 คะแนนดิบ)</h2>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 28%;">หัวข้อ</th>
+                <th>คำตอบ</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="label-col">ลิงก์ไฟล์ lab02/qa_checklist.md</td>
+                <td>https://github.com/<strong>&lt;username&gt;</strong>/sqm_674295022/blob/main/lab02/qa_checklist.md</td>
+            </tr>
+            <tr>
+                <td class="label-col">ภาพหน้าจอ git log --oneline</td>
+                <td style="color: #888; font-style: italic; height: 45px;">(วางภาพหน้าจอ Terminal ที่แสดง commit ของ Lab 2 ตรงนี้)</td>
+            </tr>
+            <tr>
+                <td class="label-col">สิ่งที่เรียนรู้ (3–5 บรรทัด)</td>
+                <td>ก่อนทำ Lab นี้มองว่าการตรวจเว็บไซต์คือการแค่ลองกดลิงก์ไปเรื่อยๆ แต่หลังทำ Lab ทำให้เข้าใจความต่างของ QA ที่เน้นการวางกระบวนการป้องกัน กับ QC ที่เน้นการตรวจหาข้อบกพร่องในชิ้นงานจริง นอกจากนี้ยังได้เรียนรู้วิธีการเขียนเกณฑ์ผ่าน (Pass Criteria) ใน QA Checklist ที่ต้องวัดผลหรือสังเกตได้ชัดเจน ไม่ใช้คำว่า "ดี" หรือ "สวย" แบบกว้างๆ</td>
+            </tr>
+            <tr>
+                <td class="label-col">การใช้ AI</td>
+                <td>
+                    ☐ ไม่ได้ใช้ AI<br>
+                    ☑ <strong>ใช้ AI</strong> — โดยใช้ AI ช่วยจำแนกแนวคิด QA/QC ในส่วนที่ 1 และช่วยร่างโครงสร้างรายการตรวจ QA Checklist 15 ข้อ รวมถึงช่วยเรียบเรียงคำอธิบาย Defect Report เบื้องต้นจากภาพหน้าจอเว็บไซต์จังหวัดกระบี่<br>
+                    <strong>สิ่งที่แก้ไขเอง:</strong> ตรวจสอบผลการทำงานจริง (ผ่าน/ไม่ผ่าน) บนเว็บไซต์ด้วยตนเอง บันทึกภาพหน้าจอหลักฐาน และคำนวณตัวเลขสรุปในตาราง 4.1 ใหม่ตามผลตรวจจริง
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="footer">4663335 การจัดการคุณภาพซอฟต์แวร์ | Lab 2 | หน้า 4</div>
+</div>
+
+</body>
+</html>
